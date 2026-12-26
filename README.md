@@ -1,6 +1,6 @@
-# Local Player
+# Local Player: YouTube-style local video player for Windows
 
-A Windows desktop app that plays the video files on your PC with YouTube-style controls. It works offline.
+A free desktop video player that plays the video files on your PC with the look, controls and keyboard shortcuts of the YouTube player. It works offline.
 
 - Playback speed from 0.25x to 4x, and 2x while you hold Space or the mouse button
 - The same keyboard shortcuts as YouTube: `←` / `→` skip 5 seconds, `J` / `L` skip 10, and `?` lists the rest
@@ -30,3 +30,7 @@ The app is created in `dist\Local Player-win32-x64`. To run it without building,
 ## Supported files
 
 MP4, M4V, MKV, WebM, MOV, OGV and 3GP. Sound in AC3 or DTS format (some MKV films) is not supported.
+
+---
+
+This is an independent project. It is not affiliated with or endorsed by YouTube or Google.
