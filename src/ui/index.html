@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'">
+<title>Local Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home">
+  <header>
+    <h1>Local Player</h1>
+    <div class="home-actions">
+      <button id="make-default" class="btn" hidden>Set as default player</button>
+      <button id="home-open" class="btn primary">Open video</button>
+    </div>
+  </header>
+  <div id="empty">
+    <p class="empty-title">Drop a video here</p>
+    <p>or press <kbd>Ctrl</kbd> <kbd>O</kbd> to choose one</p>
+  </div>
+  <section id="recent" hidden>
+    <h2>Continue watching</h2>
+    <div id="recent-grid"></div>
+  </section>
+</main>
+
+<div id="player" hidden>
+  <canvas id="ambient" width="32" height="18"></canvas>
+  <video id="video" crossorigin="anonymous"></video>
+  <div id="captions"></div>
+
+  <div id="hit"></div>
+
+  <div id="spinner" hidden></div>
+  <div id="bezel"></div>
+  <div class="ripple left"><span class="arrows"><i></i><i></i><i></i></span><b></b></div>
+  <div class="ripple right"><span class="arrows"><i></i><i></i><i></i></span><b></b></div>
+  <div id="osd"></div>
+  <div id="toast" role="status"></div>
+
+  <div id="top">
+    <button id="go-home" class="icon" data-icon="left" aria-label="Back to home" data-tip="Home"></button>
+    <div id="title"></div>
+    <button id="open" class="icon" data-icon="folder" aria-label="Open video" data-tip="Open video (Ctrl+O)"></button>
+  </div>
+
+  <div id="error" hidden>
+    <p></p>
+    <button id="error-open" class="btn primary">Open another video</button>
+  </div>
+
+  <div id="upnext" hidden>
+    <p>Up next in <b id="upnext-count">5</b></p>
+    <p id="upnext-name"></p>
+    <div>
+      <button id="upnext-cancel" class="btn">Cancel</button>
+      <button id="upnext-play" class="btn primary">Play now</button>
+    </div>
+  </div>
+
+  <div id="bottom">
+    <div id="progress" role="slider" aria-label="Seek" aria-valuemin="0" tabindex="0">
+      <div class="track">
+        <div id="buffered"></div>
+        <div id="hovered"></div>
+        <div id="played"></div>
+      </div>
+      <div id="knob"></div>
+      <div id="preview"><video id="preview-video" muted preload="auto"></video><span></span></div>
+    </div>
+    <div id="controls">
+      <button id="play" class="icon round" aria-label="Play"></button>
+      <div class="pill">
+        <button id="prev" class="icon" data-icon="prev" aria-label="Previous" data-tip="Previous (Shift+P)"></button>
+        <button id="next" class="icon" data-icon="next" aria-label="Next" data-tip="Next (Shift+N)"></button>
+      </div>
+      <div class="pill" id="volume">
+        <button id="mute" class="icon" aria-label="Mute"></button>
+        <input id="volume-range" type="range" min="0" max="1" step="0.01" aria-label="Volume">
+      </div>
+      <button id="time" class="pill" aria-label="Toggle remaining time"></button>
+      <div class="spacer"></div>
+      <div class="pill">
+        <button id="autoplay" class="icon" role="switch" aria-label="Autoplay next video"><span class="switch"></span></button>
+        <button id="cc" class="icon" data-icon="cc" aria-label="Subtitles" data-tip="Subtitles (C)"></button>
+        <button id="settings" class="icon" data-icon="gear" aria-label="Settings" data-tip="Settings"></button>
+        <button id="pip" class="icon" data-icon="pip" aria-label="Miniplayer" data-tip="Miniplayer (I)"></button>
+        <button id="fullscreen" class="icon" aria-label="Full screen"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu" class="popup" hidden></div>
+  <div id="context" class="popup" hidden></div>
+  <div id="tip"></div>
+  <div id="stats" hidden></div>
+  <div id="shortcuts" hidden></div>
+</div>
+
+<div id="drop">Drop to play</div>
+
+<script src="icons.js"></script>
+<script src="subtitles.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
