@@ -10,6 +10,14 @@ A Windows desktop app that plays the video files on your PC with YouTube-style c
 
 ## Install
 
+1. Download the zip from the [latest release](https://github.com/raedbenbettaieb/local-player/releases/latest) (Windows, 64-bit).
+2. Right-click it, choose **Extract All**, and open `Local Player.exe` in the extracted folder.
+3. To open videos with it from File Explorer, click **Set as default player** on the start screen.
+
+Windows may warn about an unknown publisher, because the app is not signed. Keep the whole folder together; if you move it, click **Set as default player** again.
+
+## Build from source
+
 You need Windows and [Node.js](https://nodejs.org) 22.12 or later. In the project folder, run:
 
 ```
@@ -17,9 +25,7 @@ npm install
 npm run build
 ```
 
-Then open `dist\Local Player-win32-x64\Local Player.exe`. To open videos with it from File Explorer, click **Set as default player** on the start screen. Keep the whole folder together; if you move it, click that button again.
-
-To run from source without building, use `npm start`.
+The app is created in `dist\Local Player-win32-x64`. To run it without building, use `npm start`.
 
 ## Supported files
 
